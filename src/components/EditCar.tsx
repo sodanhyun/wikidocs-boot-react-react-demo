@@ -11,11 +11,11 @@ import { Car } from '../types';
 import { updateCar } from '../api/carapi';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-interface FormProps {
+interface EditCarProps {
   carData: Car
 }
 
-function EditCar({ carData }: FormProps) {
+function EditCar({ carData }: EditCarProps) {
   const queryClient = useQueryClient();
 
   const [open, setOpen] = useState(false);

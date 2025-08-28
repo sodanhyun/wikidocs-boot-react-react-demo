@@ -23,7 +23,9 @@ function AddCar() {
 
   const { mutate } = useMutation(addCar, {
     onSuccess: () => {
-      queryClient.invalidateQueries(["cars"]);
+      queryClient.invalidateQueries({
+        queryKey: ["cars"]
+      });
     },
     onError: (err) => {
       console.error(err);
