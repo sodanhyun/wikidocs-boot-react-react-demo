@@ -9,17 +9,15 @@ import Button from '@mui/material/Button';
 import Stack from '@mui/material/Stack';
 import AddCar from './AddCar';
 import EditCar from './EditCar';
+import useAuthStore from '../store.js';
 
-type CarlistProps = {
-  logOut?: () => void;
-}
-
-function Carlist({ logOut }: CarlistProps) {
+function Carlist({}) {
+  const {logout} = useAuthStore();
   const [open, setOpen] = useState(false);
 
   const queryClient = useQueryClient();
 
-const { data, isError, isLoading, isSuccess } = useQuery({
+  const { data, isError, isLoading, isSuccess } = useQuery({
     queryKey: ["cars"],
     queryFn: getCars
   });
@@ -33,6 +31,11 @@ const { data, isError, isLoading, isSuccess } = useQuery({
       console.error(err);
     },
   }); 
+
+  const handleLogout = () => {
+    logout();
+    sessionStorage.setItem("jwt", "");
+  }
 
   const columns: GridColDef[] = [
     {field: 'brand', headerName: 'Brand', width: 200},
@@ -83,7 +86,7 @@ const { data, isError, isLoading, isSuccess } = useQuery({
       <>
         <Stack direction="row" alignItems="center" justifyContent="space-between">
           <AddCar />
-          <Button onClick={logOut}>Log out</Button>
+          <Button onClick={handleLogout}>Log out</Button>
         </Stack>
         <DataGrid
           rows={data}

@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Login from './components/Login';
 import { Route, Routes } from 'react-router-dom';
 import Carlist from './components/Carlist';
+import PrivateRoute from './components/PrivateRoute';
 
 const queryClient = new QueryClient();
 
@@ -24,8 +25,8 @@ function App() {
       </AppBar>
       <QueryClientProvider client={queryClient}>
         <Routes>
-          <Route path='/' element={<Login/>}/>
-          <Route path='/cars' element={<Carlist/>}/>
+          <Route path='/' element={<PrivateRoute><Carlist/></PrivateRoute>}/>
+          <Route path='/login' element={<Login/>}/>
         </Routes>
       </QueryClientProvider>
     </Container>
